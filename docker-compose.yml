@@ -1,0 +1,58 @@
+services:
+  # The Laravel application container
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devpulse-app:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USERNAME=laravel_user
+      - DB_PASSWORD=laravel_password
+      - DB_DATABASE=devpulse_db
+    depends_on:
+      - db
+    networks:
+      - devpulse-net
+
+  # The MariaDB Database container
+  db:
+    image: mariadb:latest
+    ports:
+      - "3306:3306"
+    environment:
+      - MARIADB_ROOT_PASSWORD=root_password_here
+      - MARIADB_USER=laravel_user
+      - MARIADB_PASSWORD=laravel_password
+      - MARIADB_DATABASE=devpulse_db
+      #- ALLOW_EMPTY_PASSWORD=yes
+    volumes:
+      - devpulse_mariadb_data:/var/lib/mysql
+    networks:
+      - devpulse-net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    ports:
+      - "8080:80"
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=laravel_user
+      - PMA_PASSWORD=laravel_password
+    depends_on:
+      - db
+    networks:
+      - devpulse-net
+
+volumes:
+  devpulse_mariadb_data:
+    driver: local
+networks:
+  devpulse-net:
+    driver: bridge
+
