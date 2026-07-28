@@ -142,3 +142,29 @@ Future versions may introduce:
 - Advanced analytics
 
 These will only be added after the core personal productivity experience has been validated.
+
+# Product
+
+1. Overview
+
+2. Problem Statement
+
+3. Vision
+
+4. Target Audience
+
+5. Product Philosophy
+
+--------------------------------
+
+6. MVP
+
+7. Core Features
+
+8. Out of Scope
+
+9. Future Roadmap
+
+10. Success Metrics
+
+11. Open Questions
